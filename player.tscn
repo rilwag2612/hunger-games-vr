@@ -1,21 +1,8 @@
-[gd_scene load_steps=11 format=3 uid="uid://6r5oghxsywlc"]
+[gd_scene load_steps=8 format=3 uid="uid://6r5oghxsywlc"]
 
 [ext_resource type="Script" uid="uid://bck7kntyqj345" path="res://scripts/main.gd" id="1_4flbx"]
 [ext_resource type="Material" uid="uid://biovp0m0gyeik" path="res://materials/red.tres" id="2_i3pqv"]
 [ext_resource type="Material" uid="uid://cqnmu3h8d12s3" path="res://materials/blue.tres" id="3_hqtel"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sweqy"]
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.791723, 0, 0.176886, 1)
-emission_enabled = true
-emission = Color(0.571426, 0, 0.116151, 1)
-emission_energy_multiplier = 3.44
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hs0m"]
-vertex_color_use_as_albedo = true
-albedo_color = Color(0, 0.473701, 0.817471, 1)
-emission_enabled = true
-emission = Color(0, 0.382464, 0.664334, 1)
 
 [sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_i3pqv"]
 
@@ -46,12 +33,6 @@ albedo_color = Color(0.38843, 0.674844, 0.877072, 1)
 emission_energy_multiplier = 16.0
 rim_tint = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hqtel"]
-vertex_color_use_as_albedo = true
-albedo_color = Color(0.0826043, 0.236053, 0.337373, 1)
-emission_energy_multiplier = 16.0
-rim_tint = 1.0
-
 [node name="player" type="Node3D"]
 script = ExtResource("1_4flbx")
 
@@ -75,22 +56,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 5, 0, 0, 0)
 size = Vector3(0.05, 0.05, 0.05)
 material = ExtResource("2_i3pqv")
 
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="XROrigin3D/LeftHand"]
-transform = Transform3D(1, 4.90274e-13, -7.10543e-15, 0, -8.9407e-08, 1, 4.68958e-13, -1, 0, -7.03335e-06, -0.00157416, -0.350486)
-radius = 0.0209961
-height = 0.72699
-material = SubResource("StandardMaterial3D_sweqy")
-
 [node name="RightHand" type="XRController3D" parent="XROrigin3D"]
 transform = Transform3D(-1, 0, -8.74227e-08, 7.41338e-08, 0.530008, -0.847992, 4.63348e-08, -0.847993, -0.530008, -0.481164, 1, 0.404459)
 tracker = &"right_hand"
 show_when_tracked = true
-
-[node name="CSGCylinder3D" type="CSGCylinder3D" parent="XROrigin3D/RightHand"]
-transform = Transform3D(1, 8.31335e-13, -7.10543e-15, 7.10543e-15, -8.9407e-08, 1, 8.3844e-13, -1, 0, -0.000504643, -0.0015744, -0.337691)
-radius = 0.0209961
-height = 0.701401
-material = SubResource("StandardMaterial3D_2hs0m")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="XROrigin3D/RightHand"]
 transform = Transform3D(1, 0, -2.84217e-14, 0, 1, -2.38419e-07, 1.42109e-14, 0, 5, 0.000709116, 0, 7.41482e-05)
@@ -104,8 +73,3 @@ environment = SubResource("Environment_sweqy")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0394104, -6.38223, -0.351552)
 size = Vector3(2.19585, 13.0334, 2.00269)
 material = SubResource("StandardMaterial3D_i3pqv")
-
-[node name="PlayerPillar2" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.113485, -0.755205, 26.1818)
-size = Vector3(1.92408, 0.37413, 51.6075)
-material = SubResource("StandardMaterial3D_hqtel")
