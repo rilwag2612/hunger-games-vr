@@ -1,0 +1,48 @@
+[gd_scene load_steps=5 format=3 uid="uid://q582tkx7o3dg"]
+
+[ext_resource type="Script" uid="uid://bck7kntyqj345" path="res://scripts/main.gd" id="1_5kq2w"]
+[ext_resource type="Script" uid="uid://b18kkstg643yw" path="res://addons/godot-xr-tools/functions/function_pickup.gd" id="3_5kq2w"]
+[ext_resource type="PackedScene" uid="uid://b4kad2kuba1yn" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/left_hand_low.tscn" id="3_53sdx"]
+[ext_resource type="PackedScene" uid="uid://l2n30mpbkdyw" path="res://addons/godot-xr-tools/hands/scenes/lowpoly/right_hand_low.tscn" id="4_0p1dn"]
+
+[node name="xr_player" type="XROrigin3D"]
+script = ExtResource("1_5kq2w")
+
+[node name="XRCamera3D" type="XRCamera3D" parent="."]
+transform = Transform3D(-0.994801, 3.28216e-09, -0.101838, -0.048172, 0.881048, 0.470568, 0.0897237, 0.473028, -0.876467, 0, 1.7, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="XRCamera3D"]
+light_energy = 2.667
+sky_mode = 1
+
+[node name="LeftHand" type="XRController3D" parent="."]
+transform = Transform3D(-1, 0, -8.74227e-08, 7.41338e-08, 0.530008, -0.847992, 4.63348e-08, -0.847993, -0.530008, 0.484383, 1, 0.404459)
+tracker = &"left_hand"
+show_when_tracked = true
+
+[node name="XRToolsFunctionPickup" type="Node3D" parent="LeftHand"]
+script = ExtResource("3_5kq2w")
+pickup_axis_action = "trigger_click"
+action_button_action = "grip"
+grab_distance = 1.0
+metadata/_custom_type_script = "uid://b18kkstg643yw"
+
+[node name="LeftHand" parent="LeftHand" instance=ExtResource("3_53sdx")]
+grip_action = "trigger"
+trigger_action = "grip"
+
+[node name="RightHand" type="XRController3D" parent="."]
+transform = Transform3D(-1, 0, -8.74227e-08, 7.41338e-08, 0.530008, -0.847992, 4.63348e-08, -0.847993, -0.530008, -0.481164, 1, 0.404459)
+tracker = &"right_hand"
+show_when_tracked = true
+
+[node name="XRToolsFunctionPickup" type="Node3D" parent="RightHand"]
+script = ExtResource("3_5kq2w")
+pickup_axis_action = "trigger_click"
+action_button_action = "grip"
+grab_distance = 1.0
+metadata/_custom_type_script = "uid://b18kkstg643yw"
+
+[node name="RightHand" parent="RightHand" instance=ExtResource("4_0p1dn")]
+grip_action = "trigger"
+trigger_action = "grip"

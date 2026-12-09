@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://cthg6oviwigfr"]
+
+[ext_resource type="PackedScene" uid="uid://cegwctm22unxl" path="res://blueprints/bow.tscn" id="1_ia1lp"]
+[ext_resource type="PackedScene" uid="uid://q582tkx7o3dg" path="res://blueprints/player.tscn" id="1_uhqqe"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ia1lp"]
+size = Vector3(2.2019, 13.0168, 1.99341)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_coq8p"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.38843, 0.674844, 0.877072, 1)
+emission_energy_multiplier = 16.0
+rim_tint = 1.0
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_ia1lp"]
+
+[sub_resource type="Sky" id="Sky_hqtel"]
+sky_material = SubResource("PhysicalSkyMaterial_ia1lp")
+
+[sub_resource type="Environment" id="Environment_sasra"]
+background_mode = 1
+background_color = Color(0, 0.0175291, 0.225852, 1)
+sky = SubResource("Sky_hqtel")
+ssil_radius = 4.66
+glow_enabled = true
+fog_mode = 1
+fog_light_energy = 0.24
+fog_sun_scatter = 0.6
+fog_density = 0.2368
+fog_sky_affect = 0.432
+fog_height = -226.36
+fog_height_density = 4.0421
+volumetric_fog_density = 1.0
+volumetric_fog_albedo = Color(0.374139, 0.374139, 0.374139, 1)
+
+[node name="test" type="Node3D"]
+
+[node name="Bow" parent="." instance=ExtResource("1_ia1lp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15179, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0392883, -6.39113, -0.347768)
+shape = SubResource("BoxShape3D_ia1lp")
+
+[node name="PlayerPillar" type="CSGBox3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0394104, -6.38223, -0.351552)
+size = Vector3(2.19585, 13.0334, 2.00269)
+material = SubResource("StandardMaterial3D_coq8p")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sasra")
+
+[node name="player" parent="." instance=ExtResource("1_uhqqe")]

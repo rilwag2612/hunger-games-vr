@@ -14,3 +14,10 @@ func _ready():
 		get_viewport().use_xr = true
 	else:
 		print("OpenXR not initialized, please check if your headset is connected")
+
+
+func _on_left_hand_button_pressed(name: String) -> void:
+	print("pressed: ", name)
+
+func _on_right_hand_button_pressed(name: String) -> void:
+	print("pressed: ", name)
